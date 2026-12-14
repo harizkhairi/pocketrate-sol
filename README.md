@@ -6,6 +6,12 @@
 
 A merchant enters a local amount and signs a short-lived quote. The customer scans a QR on a second device. The browser checks the signature and expiry without asking for a wallet. The signature proves control of a key. Compare the address to a known seller. This is a quote, never a payment or a guarantee of price.
 
+## Verify a real example in a browser
+
+The original sample is an expired test message signed on a local Android emulator. Verify it, then try the edited amount. The second sample retains the original signature. Only the original passes. Paste a known public address to compare it with the signer. The browser does these checks locally.
+
+Android 1.1 keeps up to five quotes in memory, clears them on disconnect and lets the seller reopen a signed QR without restarting the clock. The app attempts a refresh after four minutes and refuses to sign with a price older than five minutes. It can use a still-fresh rate when refresh fails.
+
 ## Try it
 
 Install the Android debug APK on a test phone or emulator with [Solana Mobile Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases) v1. Use only the test wallet on devnet. Enter the local amount, choose a currency and connect. Review the app identity, then use **Sign quote**. Scan the QR or share the signed link. It expires 120 seconds after the sign request. No funds move. The public address and the quoted price are visible to anyone receiving the link.
@@ -24,7 +30,7 @@ Unzip `Android-source.zip` into a fresh folder and open that folder in Android S
 
 ## Verification
 
-Tested on an Android 13 x86_64 emulator with the official v1 Fake Wallet. The release test checked domain identity, connect, message signing and QR decoding, then verified the captured signature, an expiry check and rejection of a modified quote. The video shows the emulator. Physical Seeker hardware has not been tested. The APK is a debug build for judging. SHA-256 `86bf8e6652d3e70c6f6bf5c17634e8bdf5fd594f0b89710af6ff6f9b2266e02e`.
+Tested on an Android 13 x86_64 emulator with the official v1 Fake Wallet. The release test checked domain identity, connect, message signing and QR decoding, then verified the captured signature, an expiry check and rejection of a modified quote. The video shows the emulator. Physical Seeker hardware has not been tested. The APK is a debug build for judging. SHA-256 `a72fb89fea912f5e05217ce78f52c8b0e9a8a8945001154c3a42366866e63c3a`.
 
 ## Screenshots
 
